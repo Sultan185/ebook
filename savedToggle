@@ -1,0 +1,400 @@
+@extends('layouts.app') @section('content')
+<div class="container" style="max-width: 1200px; height: 50px">
+    <div
+        class="row justify-content-center align-items-center p-1 rounded"
+        style="
+            gap: 12px;
+            width: 100%;
+            height: 100%;
+            background: #f6f8fc;
+            box-shadow: 0px 4px 12px rgba(30, 92, 186, 0.08);
+            margin-top: 80px;
+        "
+    >
+        <div
+            style="
+                margin-left: 950px;
+                text-align: center;
+                color: #ebbb3f;
+                font-size: 14px;
+                font-family: Almarai;
+                font-weight: 700;
+                line-height: 20px;
+                letter-spacing: 0.25px;
+                word-wrap: break-word;
+            "
+        >
+            أفضل كتاب
+        </div>
+        <img
+            src="{{ asset('images/topcoat_next-light.png') }}"
+            alt=""
+            style="
+                justify-content: flex-start;
+                align-items: flex-start;
+                gap: 4px;
+                display: flex;
+            "
+        />
+        <div
+            style="
+                text-align: center;
+                color: #1b3764;
+                font-size: 16px;
+                font-family: Almarai;
+                font-weight: 700;
+                line-height: 24px;
+                letter-spacing: 0.5px;
+                word-wrap: break-word;
+            "
+        >
+            الرئيسية
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        @foreach ($savedBooks as $book)
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img
+                    src="{{ asset('storage/' . $book->images->first()->src) }}"
+                    class="card-img-top"
+                    alt="Book Image"
+                />
+                <div class="card-body">
+                    <h5 class="card-title">{{ $book->title }}</h5>
+                    <p class="card-text">
+                        {{ $book->category->category_name_en }}
+                    </p>
+                </div>
+                <div
+                    class="position-absolute"
+                    style="
+                        width: 242px;
+                        height: 320px;
+                        background: #eeecec;
+                        border-radius: 8px;
+                    "
+                ></div>
+
+                <img
+                    class="position-absolute"
+                    style="
+                        width: 242px;
+                        height: 348.8px;
+                        left: 0px;
+                        top: -22.4px;
+                        border-radius: 8px;
+                    "
+                    src="{{ 'storage/' . $book->images->where('type', 'books')->first()->src }}"
+                    alt="Image 2"
+                />
+            </div>
+            <div
+                class="p-3 d-flex flex-column justify-content-center align-items-end gap-3"
+            >
+                <div class="d-flex align-items-center" style="gap: 140px">
+                    <button
+                        id="saveButton1"
+                        type="button"
+                        class="submit1"
+                        data-book-id1="{{ $book->id }}"
+                        data-book-route="{{ route('book.saved', $book) }}"
+                    >
+                        <img
+                            id="saveImage1"
+                            src="{{ asset('images/bookmark.png') }}"
+                            class="mr-2"
+                            style="
+                                width: 18.33px;
+                                height: 20px;
+                                left: 12px;
+                                position: absolute;
+                            "
+                        />
+                    </button>
+                    <div
+                        class="text-right text-secondary"
+                        style="
+                            font-size: 20px;
+                            font-family: Almarai;
+                            font-weight: 400;
+                            line-height: 16px;
+                            letter-spacing: 0.4px;
+                        "
+                    >
+                        <a
+                            href="{{ route('books.show', $book->id) }}"
+                            >{{ $book->title }}</a
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+</div>
+@endsection
+
+<button
+    id="saveButton1"
+    type="button"
+    class="submit1"
+    data-book-id1="{{ $book->id }}"
+    data-book-route="{{ route('book.saved', $book) }}"
+>
+    <img
+        id="saveImage1"
+        src="{{ asset('images/bookmark.png') }}"
+        class="mr-2"
+        style="width: 18.33px; height: 20px; left: 12px; position: absolute"
+    />
+</button>
+
+@extends('layouts.app') @section('content')
+<div class="container" style="max-width: 1200px; height: 50px">
+    <div
+        class="row justify-content-center align-items-center p-1 rounded"
+        style="
+            gap: 12px;
+            width: 100%;
+            height: 100%;
+            background: #f6f8fc;
+            box-shadow: 0px 4px 12px rgba(30, 92, 186, 0.08);
+            margin-top: 80px;
+        "
+    >
+        <div
+            style="
+                margin-left: 950px;
+                text-align: center;
+                color: #ebbb3f;
+                font-size: 14px;
+                font-family: Almarai;
+                font-weight: 700;
+                line-height: 20px;
+                letter-spacing: 0.25px;
+                word-wrap: break-word;
+            "
+        >
+            أفضل كتاب
+        </div>
+        <img
+            src="{{ asset('images/topcoat_next-light.png') }}"
+            alt=""
+            style="
+                justify-content: flex-start;
+                align-items: flex-start;
+                gap: 4px;
+                display: flex;
+            "
+        />
+        <div
+            style="
+                text-align: center;
+                color: #1b3764;
+                font-size: 16px;
+                font-family: Almarai;
+                font-weight: 700;
+                line-height: 24px;
+                letter-spacing: 0.5px;
+                word-wrap: break-word;
+            "
+        >
+            الرئيسية
+        </div>
+    </div>
+</div>
+
+<div
+    class="container"
+    style="
+        margin-top: 500px;
+        width: 68%;
+        height: 68%;
+        background: white;
+        border-radius: 4px;
+        border: 1px rgba(220, 225, 233, 0.4) solid;
+    "
+>
+    <div
+        class="card border-0 p-4"
+        style="background: white; border-radius: 4px; border: 1px solid"
+    >
+        <div
+            class="d-flex justify-content-start align-items-start mt-4"
+            style="
+                width: 100%;
+                height: 100%;
+                justify-content: flex-start;
+                align-items: flex-start;
+                gap: 26px;
+                display: inline-flex;
+            "
+        >
+            @foreach ($savedBooks as $book)
+            <div class="card" style="width: 224px">
+                <div class="position-relative">
+                    <div
+                        class="position-absolute"
+                        style="
+                            width: 100%;
+                            height: 100%;
+                            box-shadow: 0px 7px 21px rgba(27, 55, 100, 0.28);
+                            border-radius: 8px;
+                        "
+                    ></div>
+                    <img
+                        src="{{ asset('storage/' . $book->images->first()->src) }}"
+                        class="card-img-top"
+                        alt="Book Cover"
+                        style="width: 100%; height: 100%; border-radius: 8px"
+                    />
+                </div>
+                <div
+                    class="card-body text-right"
+                    style="
+                        width: 100%;
+                        height: 100%;
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        padding-top: 8px;
+                        padding-bottom: 8px;
+                        flex-direction: column;
+                        justify-content: center;
+                        align-items: flex-end;
+                        gap: 16px;
+                        display: inline-flex;
+                    "
+                >
+                    <div
+                        class="d-flex justify-content-between align-items-center"
+                    >
+                        <div
+                            style="
+                                margin-top: 9.6px;
+                                width: 100%;
+                                height: 100%;
+                                justify-content: space-between;
+                                align-items: center;
+                                display: inline-flex;
+                            "
+                        >
+                            <div class="d-flex align-items-center">
+                                <button
+                                    id="saveButton1"
+                                    type="button"
+                                    class="submit1"
+                                    data-book-id1="{{ $book->id }}"
+                                    data-book-route="{{
+                                        route('book.saved', $book)
+                                    }}"
+                                >
+                                    <img
+                                        id="saveImage1"
+                                        src="{{ asset('images/bookmark.png') }}"
+                                        class="mr-2"
+                                        style="
+                                            width: 18.33px;
+                                            height: 20px;
+                                            left: 12px;
+                                            position: absolute;
+                                        "
+                                    />
+                                </button>
+
+                                <div
+                                    class="text-muted"
+                                    style="
+                                        text-align: right;
+                                        color: #646e79;
+                                        font-size: 12px;
+                                        font-family: Almarai;
+                                        font-weight: 400;
+                                        line-height: 16px;
+                                        letter-spacing: 0.4px;
+                                        word-wrap: break-word;
+                                    "
+                                >
+                                    <a
+                                        href="{{ route('books.show', $book->id) }}"
+                                        >{{ $book->title }}</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="d-flex justify-content-between align-items-center mt-2"
+                    >
+                        <div
+                            style="
+                                width: 100%;
+                                text-align: right;
+                                color: black;
+                                font-size: 16px;
+                                font-family: Almarai;
+                                font-weight: 700;
+                                line-height: 20px;
+                                letter-spacing: 0.4px;
+                                word-wrap: break-word;
+                            "
+                        >
+                            {{ $book->category->category_name_ar }}
+                        </div>
+                    </div>
+                    <div
+                        class="d-flex justify-content-between align-items-center mt-2"
+                        style="
+                            width: 100%;
+                            height: 100%;
+                            justify-content: space-between;
+                            align-items: center;
+                            display: inline-flex;
+                        "
+                    >
+                        <div
+                            style="
+                                color: #5c6a79;
+                                font-size: 14px;
+                                font-family: Almarai;
+                                font-weight: 400;
+                                word-wrap: break-word;
+                            "
+                        >
+                            ({{ $book->ratings->count() }}) تقيم
+                        </div>
+                        @php $rating = $book->ratings; @endphp @for ($i = 1; $i
+                        <= 5; $i++) @if ($i <= count($rating))
+                        <img
+                            src="{{ asset('images/Star (1).png') }}"
+                            alt=""
+                            style="
+                                justify-content: flex-start;
+                                align-items: flex-start;
+                                gap: 4px;
+                                display: flex;
+                            "
+                        />
+                        @else
+                        <img
+                            src="{{ asset('images/Star (4).png') }}"
+                            alt=""
+                            style="
+                                justify-content: flex-start;
+                                align-items: flex-start;
+                                gap: 4px;
+                                display: flex;
+                            "
+                        />
+                        @endif @endfor
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</div>
+@endsection

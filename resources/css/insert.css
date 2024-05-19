@@ -1,0 +1,47 @@
+
+.centered-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 120vh;
+}
+
+/* Form styles */
+.form-container {
+    padding: 30px;
+    text-align: center;
+    color: #1B3764;
+    font-size: 23px;
+    font-family: Almarai;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: 0.50px;
+    word-wrap: break-word;
+}
+
+/* Input styles */
+.input-field {
+    width: 424px;
+    padding: 16px;
+    background: #F6F8FC;
+    border-radius: 32px;
+    border: 1px #DCE1E9 solid;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    display: inline-flex;
+}
+
+/* Textarea styles */
+.textarea-field {
+    width: 900px;
+    height: 165px;
+    padding: 16px;
+    background: #F6F8FC;
+    border-radius: 12px;
+    border: 1px #DCE1E9 solid;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 8px;
+    display: inline-flex;
+}

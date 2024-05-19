@@ -1,0 +1,274 @@
+ <div
+        class="container mt-5"style="background-color:#FAF9F6;margin-right: 120px;  max-width: 1050px;margin-right: 120px;width: 100%;">
+        <form action="{{ route('books.store') }}" method="post" enctype="multipart/form-data">
+            @csrf
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="bg-white p-4 rounded border shadow-lg" style="max-width: 1600px;">
+                        <div class="d-flex flex-column justify-content-center align-items-center gap-4">
+                            <div class="d-flex align-items-stretch text-center text-primary">
+                                <h4 class="font-weight-bold"
+                                    style="margin-top: 30px;color: #1B3764;font-size: 22px;font-family: Almarai;font-weight: 800;">
+                                    أنشر كتبك على مكتبة كتبي
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="row"style="margin-top: 50px;">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="bookTitle"
+                                            style="color: #646E79; font-size: 18px; font-family: Almarai; font-weight: 400; text-transform: capitalize;margin-left: 400px;">عنوان
+                                            الكتاب*</label>
+                                        <input type="text" class="form-control mt-2" id="bookTitle" name="title"
+                                            placeholder="عنوان الكتاب"
+                                            style="width: 100%; height: 100%; padding: 16px; background: #F6F8FC; border-radius: 32px; border: 1px #DCE1E9 solid; justify-content: flex-end; align-items: center; gap: 8px; display: inline-flex; direction: rtl;">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <div
+                                            style="gap: 200px;margin-left: 2px;display: flex;align-items: center;"class="justify-content-between">
+                                            {{-- <button data-modal-target="authentication-modal"
+                                                data-modal-toggle="authentication-modal"
+                                                style="width:100px;color: white;background:#1B3764 ;"
+                                                class=" block dark:bg-blue-600 dark:focus:ring-blue-800 dark:hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium hover:bg-blue-800 px-5 py-2 rounded-lg text-center text-sm text-white"
+                                                type="button">
+                                                اضافه ناشر
+                                            </button> --}}
+                                            <label for="authorName"
+                                                style="    padding-left: 9%;color: #646E79; font-size: 18px; font-family: Almarai; font-weight: 400; text-transform: capitalize; width: 30%; margin-left: 69%;">
+                                                إسمك كمؤلف(ة)*
+                                            </label>
+                                        </div>
+                                        <select class="form-control mt-2 "
+                                            style="width: 100%; height: 100%; padding: 16px; background: #F6F8FC; border-radius: 32px; border: 1px #DCE1E9 solid; justify-content: flex-end; align-items: center; gap: 8px; display: inline-flex; direction: rtl;"
+                                            id="author_id" name="author_id" required>
+                                            <option value="إسمك كمؤلف(ة)">إسمك كمؤلف(ة)</option>
+
+                                            @foreach ($authors as $author)
+                                                @if ($author->status == 'approved')
+                                                    <option value="{{ $author->id }}">{{ $author->name }}</option>
+                                                @endif
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                            </div><br>
+                            <div class="form-group">
+                                <label for="bookCategory"
+                                    style="color: #646E79; font-size: 18px; font-family: Almarai; font-weight: 400; text-transform: capitalize; display: inline-block; width: 30%;margin-left:940px">قسم
+                                    الكتاب *</label>
+                                <div class="input-group">
+                                    <select class="form-control" id="bookDescription" name="category_id" required
+                                        style="margin-left: 522px;width: 80%;height: 100%;padding: 16px;background: #F6F8FC;border-radius: 32px;border: 1px #DCE1E9 solid;justify-content: flex-end;align-items: center;gap: 8px;display: inline-flex;direction: rtl;">
+                                        <option value="">قسم الكتاب</option>
+                                        @foreach ($categories as $category)
+                                            <option value="{{ $category->id }}">{{ $category->category_name_en }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookCover"
+                                style="padding-left: 4%;color: #646E79; font-size: 18px; font-family: Almarai; font-weight: 400; text-transform: capitalize;margin-left:84%">وصف
+                                عن الكتاب *</label>
+                            <div>
+                                <textarea class="form-control" id="bookDescription" rows="4" placeholder="وصف عن الكتاب" name="description"
+                                    style="margin-left:40px;width: 96%; height: 100%; padding: 16px; background: #F6F8FC; border-radius: 32px; border: 1px #DCE1E9 solid; justify-content: flex-end; align-items: center; gap: 8px; display: inline-flex; direction: rtl;"></textarea>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="bookCover"
+                                        style="color: #646E79; font-size: 18px; font-family: Almarai; font-weight: 400; text-transform: capitalize;margin-left:80%">غلاف
+                                        الكتاب*</label>
+                                    <div class="input-group">
+                                        <label class="input-group-text" for="inputGroupFile01" style=" margin-left: 90%;">
+                                            <svg width="25px" height="25px" viewBox="0 0 24 24"
+                                                fill="none"style=" margin-left: 220px;"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"
+                                                    stroke="#CCCCCC" stroke-width="4.8">
+                                                    <path
+                                                        d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H12M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19M19 8.625V11.8125"
+                                                        stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"></path>
+                                                    <path d="M17.5 21L17.5 15M17.5 15L20 17.5M17.5 15L15 17.5"
+                                                        stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"></path>
+                                                </g>
+                                                <g id="SVGRepo_iconCarrier">
+                                                    <path
+                                                        d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H12M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19M19 8.625V11.8125"
+                                                        stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"></path>
+                                                    <path d="M17.5 21L17.5 15M17.5 15L20 17.5M17.5 15L15 17.5"
+                                                        stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round">
+                                                    </path>
+                                                </g>
+                                            </svg>
+                                        </label>
+                                        <input type="file" class="form-control" id="inputGroupFile01"
+                                            style="display:none" name="image">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group"style="    margin-right: 4%;">
+                                    <label for="bookCover"
+                                        style="color: #646E79; font-size: 18px; font-family: Almarai; font-weight: 400; text-transform: capitalize;margin-left:84%">رفع
+                                        الكتاب*</label>
+                                    <div class="input-group">
+                                        <label class="input-group-text" for="inputGroupFile02"
+                                            style=" margin-left: 90%;">
+                                            <svg width="25px" height="25px" viewBox="0 0 24 24"
+                                                fill="none"style="margin-left: 220px;"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round"
+                                                    stroke-linejoin="round" stroke="#CCCCCC" stroke-width="4.8">
+                                                    <path
+                                                        d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H12M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19M19 8.625V11.8125"
+                                                        stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"></path>
+                                                    <path d="M17.5 21L17.5 15M17.5 15L20 17.5M17.5 15L15 17.5"
+                                                        stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"></path>
+                                                </g>
+                                                <g id="SVGRepo_iconCarrier">
+                                                    <path
+                                                        d="M13.5 3H12H8C6.34315 3 5 4.34315 5 6V18C5 19.6569 6.34315 21 8 21H12M13.5 3L19 8.625M13.5 3V7.625C13.5 8.17728 13.9477 8.625 14.5 8.625H19M19 8.625V11.8125"
+                                                        stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"></path>
+                                                    <path d="M17.5 21L17.5 15M17.5 15L20 17.5M17.5 15L15 17.5"
+                                                        stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"></path>
+                                                </g>
+                                            </svg>
+                                        </label>
+                                        <input type="file" class="form-control" id="inputGroupFile02" name="pdf"
+                                            style="display:none">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="p-4">
+                                <h2 class="text-primary font-weight-bold m-2 "
+                                    style="color: #1B3764; font-size: 20px; font-family: Almarai; font-weight: 700; line-height: 21px; word-wrap: break-word; text-align: right;">
+                                    : شروط الخدمة</h2>
+                                <ul class="list-unstyled">
+                                    <li
+                                        style="color: #646E79; font-size: 16px; font-family: Almarai; font-weight: 400; text-transform: capitalize; line-height: 21px; word-wrap: break-word; text-align: right;">
+                                        أن يكون العمل من إنتاج خاص وليس منقول.</li>
+                                    <li
+                                        style="color: #646E79; font-size: 16px; font-family: Almarai; font-weight: 400; text-transform: capitalize; line-height: 21px; word-wrap: break-word; text-align: right;">
+                                        أن يكون العمل خاليًا من استخدام أي ألفاظ أو صور مسيئة.</li>
+                                    <li
+                                        style="color: #646E79; font-size: 16px; font-family: Almarai; font-weight: 400; text-transform: capitalize; line-height: 21px; word-wrap: break-word; text-align: right;">
+                                        ألا يشمل ما يحرض على كراهية أي طائفة من طوائف المجتمع.</li>
+                                    <li
+                                        style="color: #646E79; font-size: 16px; font-family: Almarai; font-weight: 400; text-transform: capitalize; line-height: 21px; word-wrap: break-word; text-align: right;">
+                                        أن يكون العمل خاليا من الأخطاء الإملائية بأكثر ما يمكن.</li>
+                                </ul>
+                            </div>
+                            <div
+                                style="width: 100%; height: 100%; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; flex-direction: column; justify-content: center; align-items: center; gap: 16px; display: inline-flex">
+                                <button type="submit" class="btn btn-primary btn-lg"
+                                    style="padding-bottom:1%;padding-top: 1%;padding-left:35%;padding-right: 38%; color: white; font-size: 20px; font-family: Almarai; font-weight: 700; text-transform: uppercase; word-wrap: break-word; background: #1B3764; border-radius: 32px;">انشر
+                                    كتابك</button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div id="authentication-modal" tabindex="-1" aria-hidden="true"
+            class="fixed top-0 left-0 right-0 z-50 hidden w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+            <div class="relative w-full max-w-md max-h-full">
+                <!-- Modal content -->
+                <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                    <button type="button"
+                        class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ml-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                        data-modal-hide="authentication-modal">
+                        <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 14 14">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                        </svg>
+                        <span class="sr-only">Close modal</span>
+                    </button>
+                    <div class="px-6 py-6 lg:px-8">
+                        <h3 class="mb-4 text-xl font-medium text-gray-900" style=" color: #646E79;">اضافه ناشر!</h3>
+                        <form class="space-y-6" action="{{ route('authors.store') }}" method="POST"
+                            enctype="multipart/form-data">
+                            @csrf
+                            <div>
+                                <label for="authorName"
+                                    class="block mb-2 text-sm font-medium text-gray-900  "style=" color: #646E79;">
+                                    الاسم:</label>
+                                <input type="text" id="authorName" name="name" required
+                                    style="background: #F6F8FC;"
+                                    class=" border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-dark">
+                            </div>
+                            <div>
+                                <label for="authorDescription" class="block mb-2 text-sm font-medium text-gray-900 "
+                                    style=" color: #646E79;">الوصف:</label>
+                                <input id="authorDescription" name="description" required style="background: #F6F8FC;"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-dark">
+                            </div>
+                            <div>
+                                <label for="authorDescription" class="block mb-2 text-sm font-medium text-gray-900"
+                                    style="color: #646E79;">
+                                </label>
+                                <div class="flex items-center">
+                                    <label for="file-upload"
+                                        class="px-2 py-1 bg-gray-200 text-gray-900 rounded-lg cursor-pointer hover:bg-gray-300">
+                                        اضف صوره المؤلف
+                                    </label>
+                                    <input type="file" id="file-upload" name="image" required
+                                        class="hidden bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-dark">
+                                </div>
+                            </div>
+
+                            <button type="submit" style="background:#1B3764"
+                                class="w-full text-white hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">اضافه
+                                ناشر!</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            // Wait for the document to be ready
+            document.addEventListener("DOMContentLoaded", function() {
+                // Get the button element by data attribute
+                const modalToggleButton = document.querySelector('[data-modal-toggle="authentication-modal"]');
+                // Get the modal element by ID
+                const authenticationModal = document.getElementById('authentication-modal');
+                // Get the close button element by data attribute
+                const modalCloseButton = document.querySelector('[data-modal-hide="authentication-modal"]');
+                // Add a click event listener to the button
+                modalToggleButton.addEventListener("click", function() {
+                    // Show the modal using Bootstrap's modal function
+                    authenticationModal.classList.add('show');
+                    authenticationModal.style.display = 'block';
+                });
+                // Add a click event listener to the close button
+                modalCloseButton.addEventListener("click", function() {
+                    // Hide the modal using Bootstrap's modal function
+                    authenticationModal.classList.remove('show');
+                    authenticationModal.style.display = 'none';
+                });
+            });
+        </script>
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>

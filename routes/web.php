@@ -1,0 +1,86 @@
+<?php
+
+use App\Models\Book;
+use App\Models\User;
+use App\Models\Admin;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ContactsController;
+use App\Http\Controllers\LanguagesController;
+use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\Admin\ContactContorller;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\DownloadController;
+use App\Http\Controllers\PageController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+Auth::routes();
+
+// home page
+Route::get('/', [HomeController::class, 'index'])->name('/');
+Route::get('/search',[HomeController::class, 'search'])->name('search');
+
+//Books
+Route::get('books/all',[BookController::class,'index'])->name('books') ;
+Route::get('/books/download/count/{id}', [BookController::class,'downloadBook'])->name('downloadBook');
+
+Route::get('books/show/{book}',[BookController::class,'show'])->name('books.show');
+//Book Download
+Route::get('books/DownloadShow/{download}',[BookController::class,'downloadShow'])->name('books.download') ;
+//createBooks
+Route::get('books/create', [BookController::class, 'create'])->name('books.create')->middleware('auth');
+Route::post('/books/store', [BookController::class, 'store'])->name('books.store')->middleware('auth');
+//Saved Book
+Route::post('book/saved/{book}', [BookController::class, 'savedToggle'])->name('book.saved')->middleware('auth');
+Route::get('/book/saved', [ BookController::class, 'ShowBestBooks'])->name('bestBooks')->middleware('auth');
+//reviews book
+Route::get('/book/rated', [UserProfileController::class, 'Show'])->name('Books.rated')->middleware('auth');
+//Rating Book
+Route::post('books/stares/{id}',[BookController::class, 'reviewStore'])->name('book.review.store');
+//Author
+Route::get('/authors',[AuthorController::class,'index'])->name('authors');
+Route::get('/authors/{author}',[AuthorController::class,'show'])->name('authors.show');
+Route::post('/authors',[AuthorController::class,'store'])->name('store.author');
+//Rating Author
+Route::post('authors/stares/{id}', [AuthorController::class, 'reviewStore'])->name('author.review.store');
+//Category
+Route::get('/category',[CategoryController::class,'index'])->name('category');
+Route::get('/categories/{category}',[CategoryController::class,'categoryBooks'])->name('categoryBooks');
+//aboutUs
+Route::get('/aboutUS',[ContactsController::class,'about'])->name('about_us');
+//contactUs
+Route::get('/contactUS',[ContactsController::class,'contact'])->name('contact_us');
+Route::post('/contactUS',[ContactsController::class,'storeContact'])->name('StoreContact_us');
+//user profile
+Route::get('profile', [UserProfileController::class, 'index'])->name('profile');
+Route::get('setting', [UserProfileController::class, 'setting'])->name('setting');
+Route::put('/profile',[UserProfileController::class ,'update'])->name('profile.update');
+// Route::get('profile/password/{id}', [UserProfileController::class, 'checkPasswrd'])->name('checkPasswrd');
+Route::post('profile/password/{id}', [UserProfileController::class, 'changePassword'])->name('changePassword');
+Route::put('/user/update-password', [UserProfileController::class, 'updatePassword'])->name('user.updatePassword');
+
+
+// Route::put('/profile',[UserProfileController::class ,'update'])->name('profile.update');
+//pages
+Route::get('pages/{slug}', [PageController::class, 'show'])->name('page.show');
+//lang
+Route::get('lang/{lang}', [LanguagesController::class, 'change'])->name('changeLang');
+//search
+Route::get('/', [HomeController::class, 'searchpage'])->name('searchpage');
+Route::get('/search', [HomeController::class, 'search'])->name('search')->middleware('auth');
+Route::get('/member/{id}', [HomeController::class, 'viewbook'])->name('viewbook')->middleware('auth');
+Route::post('/find', [HomeController::class, 'find'])->name('find')->middleware('auth');
