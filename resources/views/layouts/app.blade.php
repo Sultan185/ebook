@@ -351,6 +351,7 @@
                     <div
                         style="margin-right: -15px;text-align: right;color: #1B3764;font-size: 24px;font-family: Almarai;font-weight: 800;line-height: 32px;word-wrap: break-word">
                         @lang('My Books')</div>
+
                 </a>
             </div>
             {{-- search modal --}}

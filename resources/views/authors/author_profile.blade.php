@@ -47,7 +47,7 @@
                         <div class="d-flex align-items-center gap-3">
                             <div class="text-warning">
                                 {{-- @dd($author->ratings) --}}
-                                @lang('Reviews') ({{ $author->ratings->count() }})
+                                @lang('Reviews') ({{ $author->ratings->where('status','approved')->count() }})
                             </div>
                             @for ($i = 1; $i <= 5; $i++)
                                 @if (

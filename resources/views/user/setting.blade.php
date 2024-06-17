@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('content')
-    <div style="display: flex; justify-content: center; align-items: center; min-height: 130vh;">
+    <div style="display: flex; justify-content: center; align-items: center; min-height: 65vh;">
         <div
             style="width: 686px;height: 550px;background: white;box-shadow: 0px 4px 12px rgba(30, 92, 186, 0.08);border-radius: 8px;border: 1px rgba(220, 225, 233, 0.40) solid">
             <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data">

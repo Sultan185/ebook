@@ -6,7 +6,11 @@
 
 <div class="row"
     style="width: 100%; height: 100%; justify-content: center; align-items: center; gap: 24px; display: inline-flex;">
+
+@if (is_array($books) || is_object($books))
+
     @foreach ($books as $book)
+
         @if ($book->status == 'approved')
             <div class="col-md-1.5">
                 <div class="card book-card"
@@ -82,4 +86,27 @@
             </div>
         @endif
     @endforeach
+    @else
+    <div
+    class="container d-flex flex-wrap sultan justify-content-center"style="margin-bottom:100px;margin: auto; max-width: 1150px; gap: 37px;border-radius: 4px; border: 1px  #F6F8FC solid">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-6">
+                    <div class="d-flex flex-column align-items-center">
+                        <img src="{{ asset('images/Rename.gif') }}" alt="Empty Page Image"
+                            class="img-fluid rounded mt-4">
+                        <p class="text-muted mt-3" style="font-size: 22px; font-family: Almarai; font-weight: 400;">
+                            @lang('There is no data')</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container justify-content-between align-items-center"
+            style=" border: 1px  #F6F8FC solid;max-width:1041px;margin-top: 20px;margin-bottom:20px;">
+    
+        </div>
+
+</div>
+    @endif
+
 </div>

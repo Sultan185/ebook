@@ -38,7 +38,7 @@ class AuthorController extends Controller
         $author = Author::create([
             'name'=>['en' => $request->name, 'ar' => $request->name_ar],
             'description'=>['en'=> $request->description,'ar'=> $request->description_ar],
-          
+
         ]);
         $originalName = time() . '_' . $request->file('image')->getClientOriginalName();
         $imagePath = $request->file('image')->storeAs('Authors/', $originalName, 'public');
@@ -48,9 +48,9 @@ class AuthorController extends Controller
         ]);
         return redirect()->back()->with(
             "success",
-            "You have added Authors successfully."
+            __('Thank you for adding a publisher. It will be reviewed and approved later')
         );
-    
+
     }
 
     public function show($id)

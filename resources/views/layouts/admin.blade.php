@@ -31,7 +31,7 @@
 
         <header class="main-header">
             <!-- Logo -->
-            <a href="index2.html" class="logo"><b>كتبي</b></a>
+            <a href="{{route('admin')}}" class="logo"><b>كتبي</b></a>
             <!-- Header Navbar: style can be found in header.less -->
             <nav class="navbar navbar-static-top" role="navigation">
                 <!-- Sidebar toggle button-->
