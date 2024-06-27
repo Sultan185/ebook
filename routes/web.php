@@ -36,11 +36,11 @@ Route::get('/search',[HomeController::class, 'search'])->name('search');
 
 //Books
 Route::get('books/all',[BookController::class,'index'])->name('books') ;
-Route::get('/books/download/count/{id}', [BookController::class,'downloadBook'])->name('downloadBook');
+Route::get('/books/download/count/{id}', [BookController::class,'downloadBook'])->name('downloadBook')->middleware('auth');
 
-Route::get('books/show/{book}',[BookController::class,'show'])->name('books.show');
+Route::get('books/show/{book}',[BookController::class,'show'])->name('books.show')->middleware('auth');
 //Book Download
-Route::get('books/DownloadShow/{download}',[BookController::class,'downloadShow'])->name('books.download') ;
+Route::get('books/DownloadShow/{download}',[BookController::class,'downloadShow'])->name('books.download')->middleware('auth') ;
 //createBooks
 Route::get('books/create', [BookController::class, 'create'])->name('books.create')->middleware('auth');
 Route::post('/books/store', [BookController::class, 'store'])->name('books.store')->middleware('auth');
@@ -53,25 +53,25 @@ Route::get('/book/rated', [UserProfileController::class, 'Show'])->name('Books.r
 Route::post('books/stares/{id}',[BookController::class, 'reviewStore'])->name('book.review.store');
 //Author
 Route::get('/authors',[AuthorController::class,'index'])->name('authors');
-Route::get('/authors/{author}',[AuthorController::class,'show'])->name('authors.show');
-Route::post('/authors',[AuthorController::class,'store'])->name('store.author');
+Route::get('/authors/{author}',[AuthorController::class,'show'])->name('authors.show')->middleware('auth');
+Route::post('/authors',[AuthorController::class,'store'])->name('store.author')->middleware('auth');
 //Rating Author
-Route::post('authors/stares/{id}', [AuthorController::class, 'reviewStore'])->name('author.review.store');
+Route::post('authors/stares/{id}', [AuthorController::class, 'reviewStore'])->name('author.review.store')->middleware('auth');
 //Category
 Route::get('/category',[CategoryController::class,'index'])->name('category');
-Route::get('/categories/{category}',[CategoryController::class,'categoryBooks'])->name('categoryBooks');
+Route::get('/categories/{category}',[CategoryController::class,'categoryBooks'])->name('categoryBooks')->middleware('auth');
 //aboutUs
 Route::get('/aboutUS',[ContactsController::class,'about'])->name('about_us');
 //contactUs
-Route::get('/contactUS',[ContactsController::class,'contact'])->name('contact_us');
+Route::get('/contactUS',[ContactsController::class,'contact'])->name('contact_us')->middleware('auth');
 Route::post('/contactUS',[ContactsController::class,'storeContact'])->name('StoreContact_us');
 //user profile
-Route::get('profile', [UserProfileController::class, 'index'])->name('profile');
-Route::get('setting', [UserProfileController::class, 'setting'])->name('setting');
-Route::put('/profile',[UserProfileController::class ,'update'])->name('profile.update');
+Route::get('profile', [UserProfileController::class, 'index'])->name('profile')->middleware('auth');
+Route::get('setting', [UserProfileController::class, 'setting'])->name('setting')->middleware('auth');
+Route::put('/profile',[UserProfileController::class ,'update'])->name('profile.update')->middleware('auth');
 // Route::get('profile/password/{id}', [UserProfileController::class, 'checkPasswrd'])->name('checkPasswrd');
-Route::post('profile/password/{id}', [UserProfileController::class, 'changePassword'])->name('changePassword');
-Route::put('/user/update-password', [UserProfileController::class, 'updatePassword'])->name('user.updatePassword');
+Route::post('profile/password/{id}', [UserProfileController::class, 'changePassword'])->name('changePassword')->middleware('auth');
+Route::put('/user/update-password', [UserProfileController::class, 'updatePassword'])->name('user.updatePassword')->middleware('auth');
 
 
 // Route::put('/profile',[UserProfileController::class ,'update'])->name('profile.update');

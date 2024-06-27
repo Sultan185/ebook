@@ -16,7 +16,7 @@ class AdminsTableSeeder extends Seeder
     {
         DB::table('admins')->insert([
             'name' => 'sultan Name',
-            'email' => 'sultan@gmial.com',
+            'email' => 'sultan@gmail.com',
             'password' => Hash::make('123456789'),
             'remember_token' => Str::random(10),
             'created_at' => now(),
