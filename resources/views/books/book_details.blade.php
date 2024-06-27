@@ -57,14 +57,14 @@
                 <div class="col-sm-5" style="text-align: right;">
                     <p class="text-muted" style="margin-bottom: 24px; text-align: left;">
                         @if (app()->getLocale() == 'ar')
-                            {{ \Carbon\Carbon::parse($book->created_at)->locale('ar')->isoFormat('DD  MMMM  YYYY') }}:
+                            {{ \Carbon\Carbon::parse($book->created_at)->locale('ar')->isoFormat('DD  MMMM  YYYY') }}
                         @else
-                            {{ date('F d Y', strtotime($book->created_at)) }}:
+                            {{ date('F d Y', strtotime($book->created_at)) }}
                         @endif
                     </p>
                 </div>
                 <div class="col-sm-5">
-                    <p class="font-weight-bold" style="margin-bottom: 24px; text-align: right;">@lang('created at')
+                    <p class="font-weight-bold" style="margin-bottom: 24px; text-align: right;">@lang('created At')
                     </p>
                 </div>
             </div>
@@ -72,7 +72,7 @@
                 <div class="col-sm-5">
                     <p class="text-muted" style="margin-bottom: 24px;text-align: left;"> {{ $size }}(
                         @lang('MB')
-                        ):</p>
+                        )</p>
                 </div>
                 <div class="col-sm-5"style="justify-content: flex-end;">
 
@@ -83,13 +83,13 @@
             </div>
             <div class="row"style="margin-bottom: 24px;justify-content: flex-end;">
                 <div class="col-sm-5">
-                    <p class="text-muted" style="margin-bottom: 24px;text-align: left;">{{ $extension }}:</p>
+                    <p class="text-muted" style="margin-bottom: 24px;text-align: left;">{{  $extension }}</p>
                 </div>
                 <div class="col-sm-5">
                     <p class="font-weight-bold" style=" text-align: right;">@lang('file type')</p>
                 </div>
                 <div class="col-sm-5">
-                    <p class="text-muted" style="margin-bottom: 24px;text-align: left;">{{ $book->downloaded_count }}:</p>
+                    <p class="text-muted" style="margin-bottom: 24px;text-align: left;">{{ $book->downloaded_count }}</p>
                 </div>
                 <div class="col-sm-5">
                     <p class="font-weight-bold" style=" text-align: right;">@lang('download')</p>
