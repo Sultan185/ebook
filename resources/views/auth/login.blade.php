@@ -10,7 +10,7 @@
 
                     <div style="padding: 30px;">
                         <div
-                            style="text-align: center; color: #1B3764; font-size: 23px; font-family: Almarai; font-weight: 700; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word">
+                            style="text-align: center; color: #1B3764; font-size: 23px; font-family: Almarai; font-weight: 700; line-height: 50px; letter-spacing: 0.50px; word-wrap: break-word">
                             @lang('Login')</div>
 
                         <!-- Email Field -->

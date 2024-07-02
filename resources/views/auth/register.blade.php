@@ -8,7 +8,7 @@
 
                 <div style="padding: 10px;">
                     <div
-                        style="text-align: center; color: #1B3764; font-size: 23px; font-family: Almarai; font-weight: 700; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word">
+                        style="text-align: center; color: #1B3764; font-size: 23px; font-family: Almarai; font-weight: 700; line-height: 50px; letter-spacing: 0.50px; word-wrap: break-word">
                         {{ __('Register') }}</div>
                     <!-- Name Field -->
                     <div style="margin-top: 10px; margin-left: 60px; margin-right: 60px;">
@@ -62,6 +62,20 @@
                         <input id="password-confirm" type="password" class="form-control" name="password_confirmation"
                             required autocomplete="new-password"
                             style="width: 100%; padding: 12px; background: #F6F8FC; border-radius: 32px; border: 1px #DCE1E9 solid;">
+                    </div>
+
+                    <!-- Status Field -->
+                    <div style="margin-top: 10px; margin-left: 60px; margin-right: 60px;">
+                        <label
+                            style="color: #171214; font-size: 18px; font-family: Almarai; font-weight: 400; text-transform: capitalize; line-height: 18px; word-wrap: break-word">{{ __('Status') }}</label>
+                        <div>
+                            <input type="radio" id="status-user" name="status" value="user" checked>
+                            <label for="status-user">{{ __('User') }}</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="status-author" name="status" value="author">
+                            <label for="status-author">{{ __('Author') }}</label>
+                        </div>
                     </div>
 
                     <!-- Submit Button -->

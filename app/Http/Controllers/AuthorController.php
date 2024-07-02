@@ -21,7 +21,7 @@ class AuthorController extends Controller
         }
         return view('authors.show_author', compact('authors', 'books'));
     }
-     public function store(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:255',
@@ -29,15 +29,14 @@ class AuthorController extends Controller
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        // Check if the author's name already exists
         $isUnique = Author::where('name', $request->input('name'))->count() === 0;
 
         if (!$isUnique) {
             return redirect()->back()->with('error', 'Author with this name already exists.');
         }
         $author = Author::create([
-            'name'=>['en' => $request->name, 'ar' => $request->name_ar],
-            'description'=>['en'=> $request->description,'ar'=> $request->description_ar],
+            'name' => ['en' => $request->name, 'ar' => $request->name_ar],
+            'description' => ['en' => $request->description, 'ar' => $request->description_ar],
 
         ]);
         $originalName = time() . '_' . $request->file('image')->getClientOriginalName();
@@ -50,7 +49,6 @@ class AuthorController extends Controller
             "success",
             __('Thank you for adding a publisher. It will be reviewed and approved later')
         );
-
     }
 
     public function show($id)
@@ -61,25 +59,23 @@ class AuthorController extends Controller
         };
         if (request('search')) {
             $searchTerm = request('search');
-            $books = Book::where('title', 'like', '%' . $searchTerm . '%')->inRandomOrder()->get();
+            $books = Book::where('title', 'like', '%' . $searchTerm . '%')
+                ->where('author_id', '=', $author->id)
+                ->inRandomOrder()->get();
         } else {
-            $books = Book::all();
+            $books = Book::where('author_id', '=', $author->id)->get();
         }
         $bookAuthor = null;
-
         $firstBook = $author->books()->first();
-
         if ($firstBook && $firstBook->category_id !== null) {
             $bookAuthor = Book::all();
         } elseif ($firstBook && $firstBook->category_id === null) {
             $bookAuthor = Book::whereNull('category_id')->all();
-        }
-        else
-        {
-            $bookAuthor='notFound';
+        } else {
+            $bookAuthor = 'notFound';
         }
 
-        // dd($bookAuthor);
+            // dd($books);
         return view('authors.author_profile', compact('author', 'bookAuthor', 'books'));
     }
 

@@ -32,7 +32,6 @@
     <div class="container d-flex justify-content-end "
         style="margin-bottom:24px;max-width:1041px; background: white; border-radius: 4px;  #ccc solid">
         <div class="row ">
-
             <div class="col-md-7" style="margin-top: 60px">
                 <div class="d-flex flex-wrap align-items-center">
                     <div class="p-3 d-flex flex-column justify-content-start align-items-end gap-4">
@@ -47,7 +46,7 @@
                         <div class="d-flex align-items-center gap-3">
                             <div class="text-warning">
                                 {{-- @dd($author->ratings) --}}
-                                @lang('Reviews') ({{ $author->ratings->where('status','approved')->count() }})
+                                @lang('Reviews') ({{ $author->ratings->where('status', 'approved')->count() }})
                             </div>
                             @for ($i = 1; $i <= 5; $i++)
                                 @if (
@@ -121,7 +120,7 @@
                 </div>
             </div>
 
-            <x-card :books="$bookAuthor" />
+            <x-card :books="$books" />
         @endif
     </div>
     </div>

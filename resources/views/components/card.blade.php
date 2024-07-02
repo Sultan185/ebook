@@ -1,16 +1,11 @@
 @props(['books', 'route'])
-
 @php
     $cardsPerRow = 7;
 @endphp
-
 <div class="row"
     style="width: 100%; height: 100%; justify-content: center; align-items: center; gap: 24px; display: inline-flex;">
-
 @if (is_array($books) || is_object($books))
-
     @foreach ($books as $book)
-
         @if ($book->status == 'approved')
             <div class="col-md-1.5">
                 <div class="card book-card"
@@ -41,7 +36,6 @@
                             @php
                                 $title = $book->title;
                                 $spacePosition = strpos($title, ' ', strpos($title, ' ', strpos($title, ' ', +1) + 1) + 1);
-
                                 if ($spacePosition !== false) {
                                     $firstPart = substr($title, 0, $spacePosition);
                                     $remainingText = substr($title, $spacePosition);
@@ -103,7 +97,7 @@
         </div>
         <div class="container justify-content-between align-items-center"
             style=" border: 1px  #F6F8FC solid;max-width:1041px;margin-top: 20px;margin-bottom:20px;">
-    
+
         </div>
 
 </div>
