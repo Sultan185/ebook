@@ -26,7 +26,10 @@ class Book extends Model
     {
         return $this->belongsTo(Author::class);
     }
-
+    public function cart()
+    {
+        return $this->hasOne(Cart::class);
+    }
     public function comments()
     {
         return $this->hasMany(Comment::class);

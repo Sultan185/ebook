@@ -213,7 +213,10 @@
                                     <a href="{{ route('about_us') }}"
                                         data-drupal-link-system-path="add/book">@lang('About Us')</a>
                                 </li>
-
+                                <li class="nav-item"style=" margin:20px ;">
+                                    <a href="{{ route('get_my_cart') }}"
+                                        data-drupal-link-system-path="add/book">@lang('Cart')</a>
+                                </li>
                                 <!-- Authentication Links -->
                                 @guest
                                     @if (Route::has('login'))
@@ -337,6 +340,7 @@
                     </a>
                 </div>
             </div>
+            {{-- <span>cart</span> --}}
             {{-- search form --}}
             <div class="col " style="margin-top: 6px">
                 <form class="form-group my-2 my-lg-0">

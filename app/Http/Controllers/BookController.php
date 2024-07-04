@@ -6,8 +6,10 @@ use App\Models\Book;
 use App\Models\User;
 use App\Models\Image;
 use App\Models\Author;
+use App\Models\Cart;
 use App\Models\Rating;
 use App\Models\Category;
+use App\Models\UserOrder;
 use Illuminate\Support\Facades\Validator;
 
 use Illuminate\Http\Request;
@@ -196,6 +198,7 @@ class BookController extends Controller
 
         return view('books.best_books', ['savedBooks' => $savedBooks]);
     }
+
     public function reviewStore(Request $request, $id)
     {
         $book = Book::find($id);
@@ -236,4 +239,34 @@ class BookController extends Controller
             ),
         );
     }
+    public function add_cart($id) {
+        $book = Book::find($id);
+    
+        if ($book) {
+            $check_exist = Cart::where([
+                'user_id' => Auth::user()->id,
+                'book_id' => $id,
+                'status' => 'new'
+            ])->first();
+    
+            if ($check_exist) {
+                $check_exist->count++;
+                $check_exist->save();
+            } else {
+                $cart = new Cart();
+                $cart->book_id = $id;
+                $cart->user_id = Auth::user()->id;
+                $cart->save();
+            }
+    
+            return redirect()
+                ->back()
+                ->with('success', 'Book added successfully!');
+        } else {
+            return redirect()
+                ->back()
+                ->with('error', 'Book does not exist.');
+        }
+    }
+    
 }

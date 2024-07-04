@@ -10,6 +10,9 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\StripePaymentController;
+
 use App\Http\Controllers\ContactsController;
 use App\Http\Controllers\LanguagesController;
 use App\Http\Controllers\UserProfileController;
@@ -34,11 +37,26 @@ Auth::routes();
 Route::get('/', [HomeController::class, 'index'])->name('/');
 Route::get('/search',[HomeController::class, 'search'])->name('search');
 
+// cart
+Route::get('cart',[OrderController::class,'index'])->name('get_my_cart') ;
+Route::get('cart/{id}',[OrderController::class,'delete_from_cart'])->name('cart.delete') ;
+Route::get('checkout',[OrderController::class,'show'])->name('checkout') ;
+Route::post('checkout',[OrderController::class,'checkout'])->name('checkout.store') ;
+Route::get('payment',[OrderController::class,'payment'])->name('payment') ;
+
+// Route::get('books/all',[OrderController::class,'index'])->name('books') ;
+Route::controller(StripePaymentController::class)->group(function(){
+    Route::get('stripe', 'stripe');
+    Route::post('stripe', 'stripePost')->name('stripe.post');
+});
+
 //Books
 Route::get('books/all',[BookController::class,'index'])->name('books') ;
 Route::get('/books/download/count/{id}', [BookController::class,'downloadBook'])->name('downloadBook')->middleware('auth');
 
 Route::get('books/show/{book}',[BookController::class,'show'])->name('books.show')->middleware('auth');
+Route::get('books/cart/{book}',[BookController::class,'add_cart'])->name('books.cart')->middleware('auth');
+
 //Book Download
 Route::get('books/DownloadShow/{download}',[BookController::class,'downloadShow'])->name('books.download')->middleware('auth') ;
 //createBooks

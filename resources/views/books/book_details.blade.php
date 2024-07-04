@@ -1,5 +1,25 @@
 @extends('layouts.app')
 @section('content')
+
+@if(session('success'))
+<div class="container"
+            style="max-width:1041px;height: 50px; margin-top: 10px;">
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+</div>
+@endif
+
+@if(session('error'))
+<div class="container"
+            style="max-width:1041px;height: 50px; margin-top: 10px;">
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+</div>
+@endif
+{{-- </div> --}}
+
     <ul>
         <div class="container"
             style="max-width:1041px;height: 50px;background:white; box-shadow: 0px 4px 12px rgba(30, 92, 186, 0.08); margin-top: 10px; display: flex; justify-content: flex-end;">
@@ -94,6 +114,7 @@
                 <div class="col-sm-5">
                     <p class="font-weight-bold" style=" text-align: right;">@lang('download')</p>
                 </div>
+                
 
             </div>
             <div class="row " style="gap:20px;justify-content: flex-end;margin-bottom: 24px;">
@@ -179,6 +200,19 @@
                     </button>
 
                 @endif
+                <button class="btn btn-primary"
+                style="color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word; width: 128px; height: 44px; padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; border-radius: 4px; border: 1px #1B3764 solid; justify-content: center; align-items: center; gap: 8px; display: inline-flex ;background-color:white;">
+                <div
+                    style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word">
+                    <a href="{{ route('books.cart', $book->id) }}">@lang('Add to Cart')</a>
+                </div>
+
+                <div style="width: 20px; height: 20px; position: relative">
+                    <img src="{{ asset('images/icons8-cart-26.png') }}"
+                        style="width: 18.33px; height: 19.82px; left: 0.83px; top: -0px; position: absolute;">
+
+                </div>
+            </button>
             </div>
         </div>
 
