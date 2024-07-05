@@ -8,6 +8,8 @@ use App\Http\Controllers\API\V2\CategoryController;
 use App\Http\Controllers\API\Version1\Auth\AuthApiController;
 use App\Http\Controllers\API\Version1\Book\CreateBookController;
 use App\Http\Controllers\API\Version1\Author\CreateAuthorController;
+use App\Http\Controllers\ChatController;
+
 
 // Registration
 // Route::post('/register', [AuthApiController::class, 'register']);
@@ -43,6 +45,7 @@ use App\Http\Controllers\API\Version1\Author\CreateAuthorController;
 // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //     return $request->user();
 // });
+Route::post('/chat', [ChatController::class, 'chat'])->name('chatgpt');
 
 
 Route::get('books', [BookController::class, 'index']);

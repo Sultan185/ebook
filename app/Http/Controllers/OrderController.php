@@ -120,13 +120,18 @@ class OrderController extends Controller
             $user_details->total_price = $book->cart->count * $book->price;
             $user_details->save();
         }
-    
+      
+        // dd($total_price);
         return redirect()->route('payment');
 
     }
 
     public function payment(){
-        return view('orders.payment');
+        $total_price = UserOrder::where([
+            "user_id" => auth()->user()->id,
+            'status' => 'new'
+        ])->sum('order_total_price');
+        return view('orders.payment',compact('total_price'));
     }
     
     

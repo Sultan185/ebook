@@ -10,11 +10,12 @@
 
         <form action="{{ route('checkout.store') }}" method="post" enctype="multipart/form-data">
             @csrf
-            <div class="row">
-                <div class="col-md-9 mx-auto">
-                    <div class="bg-white p-4 rounded border shadow-lg">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="bg-white p-5 rounded border shadow-lg">
                         <h4 class="font-weight-bold text-primary text-center mb-4">@lang('Checkout')</h4>
         
+                        <!-- Email -->
                         <div class="form-group">
                             <label for="email">@lang('Email')</label>
                             <input type="email" class="form-control" id="email" name="email" placeholder="@lang('Enter your email')" required>
@@ -23,6 +24,7 @@
                             @enderror
                         </div>
         
+                        <!-- Phone -->
                         <div class="form-group">
                             <label for="phone">@lang('Phone')</label>
                             <input type="text" class="form-control" id="phone" name="phone" placeholder="@lang('Enter your phone number')">
@@ -31,6 +33,7 @@
                             @enderror
                         </div>
         
+                        <!-- Postal Code -->
                         <div class="form-group">
                             <label for="postal_code">@lang('Postal Code')</label>
                             <input type="text" class="form-control" id="postal_code" name="postal_code" placeholder="@lang('Enter your postal code')" required>
@@ -39,6 +42,7 @@
                             @enderror
                         </div>
         
+                        <!-- Street -->
                         <div class="form-group">
                             <label for="street">@lang('Street')</label>
                             <input type="text" class="form-control" id="street" name="street" placeholder="@lang('Enter your street address')">
@@ -47,6 +51,7 @@
                             @enderror
                         </div>
         
+                        <!-- Notes -->
                         <div class="form-group">
                             <label for="notes">@lang('Order Notes (Optional)')</label>
                             <textarea class="form-control" id="notes" rows="4" name="notes" placeholder="@lang('Any additional notes')"></textarea>
@@ -55,6 +60,7 @@
                             @enderror
                         </div>
         
+                        <!-- Country -->
                         <div class="form-group">
                             <label for="country">@lang('Country')</label>
                             <input type="text" class="form-control" id="country" name="country" placeholder="@lang('Enter your country')" required>
@@ -63,6 +69,7 @@
                             @enderror
                         </div>
         
+                        <!-- State -->
                         <div class="form-group">
                             <label for="state">@lang('State')</label>
                             <input type="text" class="form-control" id="state" name="state" placeholder="@lang('Enter your state')" required>
@@ -71,23 +78,26 @@
                             @enderror
                         </div>
         
+                        <!-- Payment Type -->
                         <div class="form-group">
                             <label for="payment_type">@lang('Payment Type')</label>
                             <select class="form-control" id="payment_type" name="payment_type" required>
                                 <option value="">@lang('Select payment type')</option>
-                                <option value="cash_on_delivery">@lang('Credit Card')</option>
-                                <option value="online_payment">@lang('Debit Card')</option>
+                                <option value="cash_on_delivery">@lang('cash on delivery')</option>
+                                <option value="online_payment">@lang('online payment')</option>
                             </select>
                             @error('payment_type')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
         
-                        <button type="submit" class="btn btn-primary">@lang('Submit')</button>
+                        <!-- Submit Button -->
+                        <button type="submit"  class="btn btn-primary btn-block">@lang('Submit')</button>
                     </div>
                 </div>
             </div>
         </form>
+        
         
         
     </div>

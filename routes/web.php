@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\ContactContorller;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ChatController;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,6 +33,8 @@ use App\Http\Controllers\PageController;
 |
 */
 Auth::routes();
+// Route::post('/chat', 'ChatController@chat');
+// Route::get('/chat', [ChatController::class, 'chat'])->name('chatgpt');
 
 // home page
 Route::get('/', [HomeController::class, 'index'])->name('/');

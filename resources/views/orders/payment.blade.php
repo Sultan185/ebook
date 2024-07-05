@@ -1,82 +1,138 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Laravel 10 - Stripe Payment Gateway Integration Example - ItSolutionStuff.com</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-</head>
-<body>
-<div class="container">
-      
-    <h1>Laravel 10 - Stripe Payment Gateway Integration Example <br/> ItSolutionStuff.com</h1>
-      
-    <div class="row">
-        <div class="col-md-6 col-md-offset-3">
-            <div class="panel panel-default credit-card-box">
-                <div class="panel-heading display-table" >
-                    <h2 class="panel-title" >Checkout Forms</h2>
-                </div>
+@extends('layouts.app')
+@section('content')
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    .credit-card-box {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 3px 0 rgba(0,0,0,0.10);
+        padding: 20px;
+    }
+    .panel-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+    }
+    .alert {
+        margin-top: 20px;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="credit-card-box">
+                <div class="panel-title text-center">Payment Details</div>
                 <div class="panel-body">
-      
                     @if (Session::has('success'))
                         <div class="alert alert-success text-center">
-                            <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             <p>{{ Session::get('success') }}</p>
                         </div>
                     @endif
-  
-                     <form id='checkout-form' method='post' action="{{ route('stripe.post') }}">   
-                        @csrf             
-                        <input type='hidden' name='stripeToken' id='stripe-token-id'>                              
-                        <br>
-                        <div id="card-element" class="form-control" ></div>
-                        <button 
-                            id='pay-btn'
-                            class="btn btn-success mt-3"
-                            type="button"
-                            style="margin-top: 20px; width: 100%;padding: 7px;"
-                            onclick="createToken()">PAY $10
-                        </button>
-                    <form>
-      
+
+                    <form 
+                        role="form" 
+                        action="{{ route('stripe.post') }}" 
+                        method="post" 
+                        class="require-validation"
+                        data-cc-on-file="false"
+                        data-stripe-publishable-key="{{ env('STRIPE_KEY') }}"
+                        id="payment-form">
+                        @csrf
+                        <div class="mb-3">
+                            <label class="form-label">Name on Card</label>
+                            <input class="form-control" type="text" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Card Number</label>
+                            <input class="form-control card-number" type="text" autocomplete="off" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">CVC</label>
+                                <input class="form-control card-cvc" type="text" placeholder="ex. 311" autocomplete="off" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Expiration Month</label>
+                                <input class="form-control card-expiry-month" type="text" placeholder="MM" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Expiration Year</label>
+                                <input class="form-control card-expiry-year" type="text" placeholder="YYYY" required>
+                            </div>
+                        </div>
+                        <div class="mb-3 hide">
+                            {{-- <div class="alert alert-danger">Please correct the errors and try again.</div> --}}
+                        </div>
+                        <div class="d-grid">
+                            <button class="btn btn-primary btn-lg" type="submit">Pay Now ({{ @$total_price }})</button>
+                        </div>
+                    </form>
                 </div>
             </div>        
         </div>
     </div>
-          
 </div>
-      
-</body>
-     
-<script src="https://js.stripe.com/v3/"></script>
+
+<!-- Bootstrap JS and Stripe JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="https://js.stripe.com/v2/"></script>
+
 <script type="text/javascript">
-  
-    var stripe = Stripe('{{ env('STRIPE_KEY') }}')
-    var elements = stripe.elements();
-    var cardElement = elements.create('card');
-    cardElement.mount('#card-element');
-  
-    /*------------------------------------------
-    --------------------------------------------
-    Create Token Code
-    --------------------------------------------
-    --------------------------------------------*/
-    function createToken() {
-        document.getElementById("pay-btn").disabled = true;
-        stripe.createToken(cardElement).then(function(result) {
-   
-            if(typeof result.error != 'undefined') {
-                document.getElementById("pay-btn").disabled = false;
-                alert(result.error.message);
-            }
-  
-            /* creating token success */
-            if(typeof result.token != 'undefined') {
-                document.getElementById("stripe-token-id").value = result.token.id;
-                document.getElementById('checkout-form').submit();
+$(function() {
+    var $form = $(".require-validation");
+     
+    $('form.require-validation').on('submit', function(e) {
+        var $inputs = $form.find('.required').find('input[type=email], input[type=password], input[type=text], input[type=file], textarea'),
+            $errorMessage = $form.find('div.error'),
+            valid = true;
+
+        $errorMessage.addClass('hide');
+        $('.has-error').removeClass('has-error');
+        
+        $inputs.each(function(i, el) {
+            var $input = $(el);
+            if ($input.val() === '') {
+                $input.parent().addClass('has-error');
+                $errorMessage.removeClass('hide');
+                valid = false;
             }
         });
+
+        if (!valid) {
+            e.preventDefault();
+        } else if (!$form.data('cc-on-file')) {
+            e.preventDefault();
+            Stripe.setPublishableKey($form.data('stripe-publishable-key'));
+            Stripe.createToken({
+                number: $('.card-number').val(),
+                cvc: $('.card-cvc').val(),
+                exp_month: $('.card-expiry-month').val(),
+                exp_year: $('.card-expiry-year').val()
+            }, stripeResponseHandler);
+        }
+    });
+
+    function stripeResponseHandler(status, response) {
+        if (response.error) {
+            $('.error').removeClass('hide').find('.alert').text(response.error.message);
+        } else {
+            var token = response['id'];
+            $form.find('input[type=text]').val('');
+            $form.append("<input type='hidden' name='stripeToken' value='" + token + "'/>");
+            $form.get(0).submit();
+        }
     }
+});
 </script>
- 
-</html>
+@endsection
