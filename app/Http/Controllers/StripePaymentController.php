@@ -95,8 +95,8 @@ class StripePaymentController extends Controller
             $payment->product_name = session()->get('product_name');
             $payment->quantity = session()->get('quantity');
             $payment->amount = session()->get('price');
-            $payment->currency = $response->currency;
-            $payment->customer_name = $response->customer_details->name;
+            $payment->currency = 'usd';
+            $payment->customer_name = auth()->user()->name;
             $payment->customer_email = $response->customer_details->email;
             $payment->payment_status = $response->status;
             $payment->payment_method = "Stripe";
