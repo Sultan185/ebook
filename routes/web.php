@@ -32,7 +32,7 @@ use App\Http\Controllers\ChatController;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-Route::get('/chat', [ChatController::class, 'chat'])->name('chatgpt');
+Route::get('/chat/{title}', [ChatController::class, 'chat'])->name('chatgpt');
 
 Auth::routes();
 // Route::post('/chat', 'ChatController@chat');

@@ -33,22 +33,27 @@ class ChatController extends Controller
             ],
         ]);
     }
-    public function chat()
+    public function chat($title)
     {
-        $message = "What is Laravel?";
+        // $message = request()->input('title');
         try {
             $response = $this->httpClient->post('chat/completions', [
                 'json' => [
                     'model' => 'gpt-3.5-turbo',
                     'messages' => [
                         ['role' => 'system', 'content' => 'You are a helpful assistant.'],
-                        ['role' => 'user', 'content' => $message],
+                        ['role' => 'user', 'content' => 'Please summarize the book titled: ' . $title . ' in only Arabic and in no more than 2 pages.'],
                     ],
                 ],
             ]);
 
+            // $responseBody = json_decode($response->getBody(), true);
+            // return $responseBody['choices'][0]['message']['content'] ?? 'No response from API';
+
             $responseBody = json_decode($response->getBody(), true);
-            return $responseBody['choices'][0]['message']['content'] ?? 'No response from API';
+            $summary = $responseBody['choices'][0]['message']['content'] ?? 'No response from API';
+            
+            return view('summary', compact('title', 'summary'));
         } catch (RequestException $e) {
             
                 return 'Error: ' . $e->getMessage();

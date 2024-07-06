@@ -186,12 +186,13 @@
             
                 <button class="btn btn-primary" style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 4px; border: 1px #1B3764 solid; background-color: white;">
                     <div style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word;">
-                        <a href="{{ route('chatgpt') }}">@lang('summary book by ai')</a>
+                        <a href="{{ route('chatgpt', urlencode($book->title)) }}">@lang('summary book by ai')</a>
                     </div>
                     <div style="width: 20px; height: 20px;">
                         <img src="{{ asset('images/icons8-cart-26.png') }}" style="width: 100%; height: auto;">
                     </div>
                 </button>
+                
             
             </div>
             
