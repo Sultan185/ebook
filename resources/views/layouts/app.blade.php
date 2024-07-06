@@ -404,6 +404,22 @@
     <ul class="nav justify-content-center"
         style="background: #F6F8FC; box-shadow: 0px 4px 12px rgba(30, 92, 186, 0.08)">
         {{-- publish book button --}}
+        <li class="nav-item" style=" margin-right: 10px;">
+            @if (Auth::check() && Auth::user()->status === 'author')
+                <a class="nav-link active" href="{{ route('get_my_cart') }}">
+                    <button type="button" class="btn btn-outline"
+                        style=" border-radius: 4px; border: 1px #1B3764 solid;">
+                        <span style="float: right;margin-left: 5px;margin-top:2px">
+                           <img src="{{ asset('images/icons8-cart-26.png') }}" alt="Search Icon" width="20px
+                           " height="20px">
+                        </span>
+                        <span
+                            style="color: #1B3764; font-size: 14px; font-family: Almarai; font-weight: 700; line-height: 28px; word-wrap: break-word">@lang('Cart')</span>
+                    </button>
+                </a>
+            @endif
+
+        </li>
         <li class="nav-item" style=" margin-right: 20px;">
             @if (Auth::check() && Auth::user()->status === 'author')
                 <a class="nav-link active" href="{{ route('books.create') }}">
