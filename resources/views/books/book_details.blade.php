@@ -112,6 +112,12 @@
                 <div class="col-sm-5">
                     <p class="font-weight-bold" style=" text-align: right;">@lang('download')</p>
                 </div>
+                <div class="col-sm-5">
+                    <p class="text-muted" style="margin-bottom: 24px;text-align: left;">{{ $book->price }}</p>
+                </div>
+                <div class="col-sm-5">
+                    <p class="font-weight-bold" style=" text-align: right;">@lang('price')</p>
+                </div>
 
 
             </div>
