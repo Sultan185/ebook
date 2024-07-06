@@ -42,7 +42,7 @@ class StripePaymentController extends Controller
     foreach ($order_details as $order_detail) {
         $book = Book::find($order_detail->book_id);
         if ($book) {
-            $book_names[] = $book->name;
+            $book_names[] = $book->title;
         }
     }
     
