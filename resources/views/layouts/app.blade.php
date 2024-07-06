@@ -405,7 +405,7 @@
         style="background: #F6F8FC; box-shadow: 0px 4px 12px rgba(30, 92, 186, 0.08)">
         {{-- publish book button --}}
         <li class="nav-item" style=" margin-right: 10px;">
-            @if (Auth::check() && Auth::user()->status === 'author')
+            @if (Auth::check())
                 <a class="nav-link active" href="{{ route('get_my_cart') }}">
                     <button type="button" class="btn btn-outline"
                         style=" border-radius: 4px; border: 1px #1B3764 solid;">
