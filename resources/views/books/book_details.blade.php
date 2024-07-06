@@ -1,24 +1,22 @@
 @extends('layouts.app')
 @section('content')
 
-@if(session('success'))
-<div class="container"
-            style="max-width:1041px;height: 50px; margin-top: 10px;">
-    <div class="alert alert-success">
-        {{ session('success') }}
-    </div>
-</div>
-@endif
+    @if (session('success'))
+        <div class="container" style="max-width:1041px;height: 50px; margin-top: 10px;">
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        </div>
+    @endif
 
-@if(session('error'))
-<div class="container"
-            style="max-width:1041px;height: 50px; margin-top: 10px;">
-    <div class="alert alert-danger">
-        {{ session('error') }}
-    </div>
-</div>
-@endif
-{{-- </div> --}}
+    @if (session('error'))
+        <div class="container" style="max-width:1041px;height: 50px; margin-top: 10px;">
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        </div>
+    @endif
+    {{-- </div> --}}
 
     <ul>
         <div class="container"
@@ -103,7 +101,7 @@
             </div>
             <div class="row"style="margin-bottom: 24px;justify-content: flex-end;">
                 <div class="col-sm-5">
-                    <p class="text-muted" style="margin-bottom: 24px;text-align: left;">{{  $extension }}</p>
+                    <p class="text-muted" style="margin-bottom: 24px;text-align: left;">{{ $extension }}</p>
                 </div>
                 <div class="col-sm-5">
                     <p class="font-weight-bold" style=" text-align: right;">@lang('file type')</p>
@@ -114,7 +112,7 @@
                 <div class="col-sm-5">
                     <p class="font-weight-bold" style=" text-align: right;">@lang('download')</p>
                 </div>
-                
+
 
             </div>
             <div class="row " style="gap:20px;justify-content: flex-end;margin-bottom: 24px;">
@@ -136,84 +134,67 @@
 
 
             </div>
-            <div class="row" style="margin-bottom: -40px;gap: 10px;justify-content: flex-end;">
+            <div class="row" style="display: flex; gap: 10px; justify-content: flex-end;">
 
-                <button class="btn btn-primary"
-                    style="margin-left:18px;color: #1B3764;font-size: 12px;font-family: Almarai;font-weight: 700;line-height: 24px;word-wrap: break-word;width: 110px;height: 44px;padding-left: 8px;padding-right: 8px;padding-top: 4px;padding-bottom: 4px;border-radius: 4px;border: 1px #1B3764 solid;justify-content: center;align-items: center;gap: 8px;display: inline-flex;background-color:white;">
-                    <div
-                        style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word">
-                        <a href="{{ asset('storage/' . $book->images->where('type', 'pdf')->first()->src) }}">
-                            @lang('Book')
-                        </a>
+                <button class="btn btn-primary" style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 4px; border: 1px #1B3764 solid; background-color: white;">
+                    <div style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word;">
+                        <a href="{{ asset('storage/' . $book->images->where('type', 'pdf')->first()->src) }}">@lang('Book')</a>
                     </div>
-                    <div style="width: 20px; height: 20px; position: relative">
-                        <img src="{{ asset('images/book-open-cover 1.png') }}"
-                            style="width: 18.33px; height: 19.82px; left: 0.83px; top: -0px; position: absolute;">
-
+                    <div style="width: 20px; height: 20px;">
+                        <img src="{{ asset('images/book-open-cover 1.png') }}" style="width: 100%; height: auto;">
                     </div>
                 </button>
-
-
-                <button class="btn btn-primary"
-                    style="color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word; width: 128px; height: 44px; padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; border-radius: 4px; border: 1px #1B3764 solid; justify-content: center; align-items: center; gap: 8px; display: inline-flex ;background-color:white;">
-                    <div
-                        style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word">
+            
+                <button class="btn btn-primary" style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 4px; border: 1px #1B3764 solid; background-color: white;">
+                    <div style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word;">
                         <a href="{{ route('books.download', $book->id) }}">@lang('Download book')</a>
                     </div>
-
-                    <div style="width: 20px; height: 20px; position: relative">
-                        <img src="{{ asset('images/download.png') }}"
-                            style="width: 18.33px; height: 19.82px; left: 0.83px; top: -0px; position: absolute;">
-
+                    <div style="width: 20px; height: 20px;">
+                        <img src="{{ asset('images/download.png') }}" style="width: 100%; height: auto;">
                     </div>
                 </button>
-
-                <button type="button" class="btn btn-primary"
-                    style="color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word; width: 88px; height: 44px; padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; border-radius: 4px; border: 1px #1B3764 solid; justify-content: center; align-items: center; gap: 8px; display: inline-flex ;background-color:white;"
-                    data-toggle="modal" data-target="#exampleModalCenter">
-                    <div
-                        style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word">
+            
+                <button type="button" class="btn btn-primary" style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 4px; border: 1px #1B3764 solid; background-color: white;" data-toggle="modal" data-target="#exampleModalCenter">
+                    <div style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word;">
                         @lang('rating')
                     </div>
-                    <div style="width: 20px; height: 20px; position: relative">
-                        <img src="{{ asset('images/Star (2).png') }}"
-                            style="width: 18.33px; height: 19.82px; left: 0.83px; top: -0px; position: absolute;">
+                    <div style="width: 20px; height: 20px;">
+                        <img src="{{ asset('images/Star (2).png') }}" style="width: 100%; height: auto;">
                     </div>
                 </button>
+            
                 @if (Auth()->user())
-                    <button
-                        style="margin-right: 15px;color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word; width: 88px; height: 44px; padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; border-radius: 4px; border: 1px #1B3764 solid; justify-content: center; align-items: center; gap: 8px; display: inline-flex; background-color: white;"
-                        id="saveButton1" type="button" class="submit1" data-book-id1="{{ $book->id }}"
-                        data-book-route="{{ route('book.saved', $book) }}">
-                        @lang('save')
-                        <div style="width: 20px; height: 20px; position: relative">
-                            <img id="saveImage1" src="{{ asset('images/save.png') }}" class="mr-2"
-                                style="width: 18.33px; height: 20px; left: 12px; position: absolute" />
-                            @if (auth()->user())
-                                @if (auth()->user()->booksWhoSaved->contains($book))
-                                    <img id="saveImage1" src="{{ asset('images/bookmark.png') }}" class="mr-2"
-                                        style="width: 18.33px; height: 20px; left: 12px; position: absolute" />
-                                @endif
-                            @endif
-
-                            <div style="width: 20px; height: 20px; position: relative">
-                    </button>
-
+                <button style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 4px; border: 1px #1B3764 solid; background-color: white;" id="saveButton1" type="button" class="submit1" data-book-id1="{{ $book->id }}" data-book-route="{{ route('book.saved', $book) }}">
+                    @lang('save')
+                    <div style="width: 20px; height: 20px;">
+                        <img id="saveImage1" src="{{ asset('images/save.png') }}" style="width: 100%; height: auto;">
+                        @if (auth()->user()->booksWhoSaved->contains($book))
+                        <img id="saveImage1" src="{{ asset('images/bookmark.png') }}" style="width: 100%; height: auto;">
+                        @endif
+                    </div>
+                </button>
                 @endif
-                <button class="btn btn-primary"
-                style="color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word; width: 128px; height: 44px; padding-left: 8px; padding-right: 8px; padding-top: 4px; padding-bottom: 4px; border-radius: 4px; border: 1px #1B3764 solid; justify-content: center; align-items: center; gap: 8px; display: inline-flex ;background-color:white;">
-                <div
-                    style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word">
-                    <a href="{{ route('books.cart', $book->id) }}">@lang('Add to Cart')</a>
-                </div>
-
-                <div style="width: 20px; height: 20px; position: relative">
-                    <img src="{{ asset('images/icons8-cart-26.png') }}"
-                        style="width: 18.33px; height: 19.82px; left: 0.83px; top: -0px; position: absolute;">
-
-                </div>
-            </button>
+            
+                <button class="btn btn-primary" style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 4px; border: 1px #1B3764 solid; background-color: white;">
+                    <div style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word;">
+                        <a href="{{ route('books.cart', $book->id) }}">@lang('Add to Cart')</a>
+                    </div>
+                    <div style="width: 20px; height: 20px;">
+                        <img src="{{ asset('images/icons8-cart-26.png') }}" style="width: 100%; height: auto;">
+                    </div>
+                </button>
+            
+                <button class="btn btn-primary" style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 4px; border: 1px #1B3764 solid; background-color: white;">
+                    <div style="text-align: right; color: #1B3764; font-size: 12px; font-family: Almarai; font-weight: 700; line-height: 24px; word-wrap: break-word;">
+                        <a href="{{ route('chatgpt') }}">@lang('summary book by ai')</a>
+                    </div>
+                    <div style="width: 20px; height: 20px;">
+                        <img src="{{ asset('images/icons8-cart-26.png') }}" style="width: 100%; height: auto;">
+                    </div>
+                </button>
+            
             </div>
+            
         </div>
 
         <div class="col-md-4"style="margin-bottom: 32px;">

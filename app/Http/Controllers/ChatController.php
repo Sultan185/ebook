@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 // use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use GuzzleHttp\Exception\RequestException;
+
 use OpenAI;
 class ChatController extends Controller
 {
@@ -19,24 +21,37 @@ class ChatController extends Controller
     // }
 
   
-    
-    public function chat(Request $request)
+    protected $httpClient;
+   
+    public function __construct()
     {
-        $input ='hi';
-        
+        $this->httpClient = new Client([
+            'base_uri' => 'https://api.openai.com/v1/',
+            'headers' => [
+                'Authorization' => 'Bearer ' . env('CHATGPT_API_KEY'),
+                'Content-Type' => 'application/json',
+            ],
+        ]);
+    }
+    public function chat()
+    {
+        $message = "What is Laravel?";
         try {
-            $response = OpenAI::create()->completion([
-                'model' => 'text-davinci-003',
-                'prompt' => $input,
-                'max_tokens' => 50,
+            $response = $this->httpClient->post('chat/completions', [
+                'json' => [
+                    'model' => 'gpt-3.5-turbo',
+                    'messages' => [
+                        ['role' => 'system', 'content' => 'You are a helpful assistant.'],
+                        ['role' => 'user', 'content' => $message],
+                    ],
+                ],
             ]);
-    
-            return response()->json([
-                'message' => $response['choices'][0]['text']
-            ]);
-        } catch (\Exception $e) {
-            Log::error('Error generating response from OpenAI: ' . $e->getMessage());
-            return response()->json(['error' => 'Unable to fetch response from OpenAI'], 500);
+
+            $responseBody = json_decode($response->getBody(), true);
+            return $responseBody['choices'][0]['message']['content'] ?? 'No response from API';
+        } catch (RequestException $e) {
+            
+                return 'Error: ' . $e->getMessage();
         }
     }
     

@@ -470,7 +470,12 @@
                 @lang('Home')</a>
         </li>
     </ul>
-
+    @if (Session::has('successpayment'))
+    <div class="alert alert-success text-center">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <p>{{ Session::get('successpayment') }}</p>
+    </div>
+@endif
     @yield('content')
 
     <footer class="text-center text-white"

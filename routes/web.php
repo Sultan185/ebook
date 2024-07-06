@@ -32,6 +32,8 @@ use App\Http\Controllers\ChatController;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+Route::get('/chat', [ChatController::class, 'chat'])->name('chatgpt');
+
 Auth::routes();
 // Route::post('/chat', 'ChatController@chat');
 // Route::get('/chat', [ChatController::class, 'chat'])->name('chatgpt');
@@ -49,9 +51,19 @@ Route::get('payment',[OrderController::class,'payment'])->name('payment') ;
 
 // Route::get('books/all',[OrderController::class,'index'])->name('books') ;
 Route::controller(StripePaymentController::class)->group(function(){
-    Route::get('stripe', 'stripe');
-    Route::post('stripe', 'stripePost')->name('stripe.post');
+    // Route::get('stripe', 'stripe');
+    Route::get('stripe', 'stripe')->name('stripe.post');
 });
+Route::get('/success', function () {
+    // Your success page logic here
+    return view('success');
+})->name('success');
+
+Route::get('/cancel', function () {
+    // Your cancel page logic here
+    return view('cancel');
+})->name('cancel');
+
 
 //Books
 Route::get('books/all',[BookController::class,'index'])->name('books') ;

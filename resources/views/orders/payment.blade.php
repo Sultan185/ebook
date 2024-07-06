@@ -1,4 +1,5 @@
 @extends('layouts.app')
+
 @section('content')
 <!-- Bootstrap CSS -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -39,6 +40,12 @@
                             <p>{{ Session::get('success') }}</p>
                         </div>
                     @endif
+                    @if (Session::has('error'))
+                        <div class="alert alert-danger text-center">
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            <p>{{ Session::get('error') }}</p>
+                        </div>
+                    @endif
 
                     <form 
                         role="form" 
@@ -51,29 +58,31 @@
                         @csrf
                         <div class="mb-3">
                             <label class="form-label">Name on Card</label>
-                            <input class="form-control" type="text" required>
+                            <input class="form-control required" type="text" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Card Number</label>
-                            <input class="form-control card-number" type="text" autocomplete="off" required>
+                            <input class="form-control card-number required" type="text" autocomplete="off" required>
                         </div>
                         <div class="row">
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">CVC</label>
-                                <input class="form-control card-cvc" type="text" placeholder="ex. 311" autocomplete="off" required>
+                                <input class="form-control card-cvc required" type="text" placeholder="ex. 311" autocomplete="off" required>
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">Expiration Month</label>
-                                <input class="form-control card-expiry-month" type="text" placeholder="MM" required>
+                                <input class="form-control card-expiry-month required" type="text" placeholder="MM" required>
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label class="form-label">Expiration Year</label>
-                                <input class="form-control card-expiry-year" type="text" placeholder="YYYY" required>
+                                <input class="form-control card-expiry-year required" type="text" placeholder="YYYY" required>
                             </div>
                         </div>
-                        <div class="mb-3 hide">
-                            {{-- <div class="alert alert-danger">Please correct the errors and try again.</div> --}}
-                        </div>
+                        @if ($errors->any())
+                            <div class="mb-3">
+                                <div class="alert alert-danger">Please correct the errors and try again.</div>
+                            </div>
+                        @endif
                         <div class="d-grid">
                             <button class="btn btn-primary btn-lg" type="submit">Pay Now ({{ @$total_price }})</button>
                         </div>
@@ -93,7 +102,7 @@ $(function() {
     var $form = $(".require-validation");
      
     $('form.require-validation').on('submit', function(e) {
-        var $inputs = $form.find('.required').find('input[type=email], input[type=password], input[type=text], input[type=file], textarea'),
+        var $inputs = $form.find('.required').find('input[type=text]'),
             $errorMessage = $form.find('div.error'),
             valid = true;
 
@@ -113,7 +122,7 @@ $(function() {
             e.preventDefault();
         } else if (!$form.data('cc-on-file')) {
             e.preventDefault();
-            Stripe.setPublishableKey($form.data('stripe-publishable-key'));
+            Stripe.setPublishableKey($form.data('STRIPE_KEY'));
             Stripe.createToken({
                 number: $('.card-number').val(),
                 cvc: $('.card-cvc').val(),

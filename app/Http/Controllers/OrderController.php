@@ -127,11 +127,8 @@ class OrderController extends Controller
     }
 
     public function payment(){
-        $total_price = UserOrder::where([
-            "user_id" => auth()->user()->id,
-            'status' => 'new'
-        ])->sum('order_total_price');
-        return view('orders.payment',compact('total_price'));
+       
+        return redirect()->route('stripe.post');
     }
     
     
